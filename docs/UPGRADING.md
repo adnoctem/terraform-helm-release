@@ -44,6 +44,9 @@ Rehearse the complete transition against a disposable cluster before using it on
 
 ## Validation and releases
 
+CI checks Terraform 1.11.4/1.16.6 and OpenTofu 1.11.14/1.13.1. Initialize and validate both examples
+and `tests/setup/` separately with the engine under test.
+
 Native mocked tests cover creation gating, option propagation, ordered values, and computed inputs.
 They do not exercise Helm install/upgrade hooks, chart rendering, CRDs, or live provider authentication.
 Validate these against your selected charts and cluster before release. Review a second no-change plan.
