@@ -68,6 +68,6 @@ A person has to be able to read and audit everything here.
 
 - The root holds the public module in `main.tf`, `locals.tf`, `variables.tf`, `outputs.tf` and `versions.tf`.
 - `.github/` holds CI, linter settings, dependency updates, ownership and issue templates.
-- `docs/` holds contributor and upgrade guidance, planned work and the generated provider report in `SCHEMA.md`.
+- `docs/` holds contributor and upgrade guidance, planned work, resource ownership in `ARCHITECTURE.md` and the generated `SCHEMA.md`.
 - `examples/basic/` installs one versioned chart. `examples/full/` includes every value layer and service account mappings.
 - `tests/` covers creation, precedence, validation and write-only values. `tests/setup/` supplies computed release settings.

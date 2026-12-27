@@ -46,8 +46,7 @@ releases, or separate module calls with `depends_on` when releases have installa
 `create = false` removes an existing managed release and returns null outputs. A disabled call may
 omit `name` and `chart`; enabled calls require a valid Helm release name and a nonempty chart.
 
-All configurable fields in the Helm 3.3 resource schema are exposed. `chart_version` maps to the
-provider's `version` because `version` is reserved in module calls. Optional null settings use provider
+Use `chart_version` to pin the chart independently of the module. Optional null settings use provider
 defaults. `timeout` controls Helm operations in seconds; `timeouts` controls Terraform provider operations.
 See [basic](examples/basic) and [full](examples/full) for concrete configurations.
 
@@ -110,9 +109,7 @@ may override generated settings. Account mappings must not target the same path 
 
 `create=false` asks the chart to use an existing account where the chart supports that behavior; its
 annotations/labels must be managed by that account's owner. It does not mutate an existing ServiceAccount
-outside Helm. This module creates no separate Kubernetes or cloud resources. Cloud identity adapters
-can supply annotations, pod labels, and account names, while IAM/federation/associations remain outside
-this module. Omit the role or conditionally pass `{}` to disable this convenience.
+outside Helm. Omit the role or conditionally pass `{}` to disable this convenience.
 
 ## Compatibility and maintenance
 
@@ -122,7 +119,7 @@ Native tests mock Helm and create no cluster resources. They do not establish li
 
 Run `terraform init -backend=false`, `terraform validate`, and `terraform test`.
 Read the [upgrade guide](docs/UPGRADING.md) for the breaking v1 migration.
-The [schema report](docs/SCHEMA.md) records provider coverage. Regenerate with
+The [architecture guide](docs/ARCHITECTURE.md) explains resource ownership and the [schema report](docs/SCHEMA.md) lists the provider fields. Regenerate with
 `formr schema . -o docs/SCHEMA.md` and verify with `formr check . --report docs/SCHEMA.md`.
 Formr's default policy checks inventory and unresolved analysis, not runtime correctness.
 

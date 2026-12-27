@@ -51,17 +51,14 @@ Native mocked tests cover creation gating, option propagation, ordered values, a
 They do not exercise Helm install/upgrade hooks, chart rendering, CRDs, or live provider authentication.
 Validate these against your selected charts and cluster before release. Review a second no-change plan.
 
-Publish the v2 release module before foundation's pinned registry dependency. Public registry
-publication is a separate action from committing code, pushing a tag, or changing README links.
+Public Registry publication is a separate action from committing code, pushing a tag, or changing README links.
 
 Regenerate README with `terraform-docs -c .github/linters/.terraform-docs.yml .` and coverage with
 `formr schema . -o docs/SCHEMA.md`. Check drift with `formr check . --report docs/SCHEMA.md`.
 Provider configurations are caller-owned. Computed IDs/results and write-only inputs are not
 ordinary configurable outputs. Document any analysis limitations rather than hand-editing SCHEMA.md.
 
-The current Formr report incorrectly marks the resource's `version` field as omitted despite the
-explicit `version = var.chart_version` mapping. The native option test verifies this mapping.
-This is an analysis limitation; retain the generated report unchanged until Formr is corrected.
+The native option test verifies the [chart version mapping](ARCHITECTURE.md#chart-version). Keep the generated report unchanged.
 
 ## Release conveniences
 
