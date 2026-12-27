@@ -75,7 +75,7 @@ Metadata, rendered manifests, and resource details are exported as sensitive bec
 include secrets there.
 
 `set_wo` is sensitive and ephemeral and passes directly to the provider's write-only argument.
-Increment `set_wo_revision` when it changes. Its values are not retained as Terraform input/state
+Set a positive `set_wo_revision` and increment it when the values change. Its values are not retained as Terraform input/state
 attributes, but Helm stores release information in Kubernetes and charts may create Secrets.
 Do not use ordinary values or sensitive overrides expecting the same write-only behavior.
 
@@ -111,17 +111,13 @@ may override generated settings. Account mappings must not target the same path 
 annotations/labels must be managed by that account's owner. It does not mutate an existing ServiceAccount
 outside Helm. Omit the role or conditionally pass `{}` to disable this convenience.
 
-## Compatibility and maintenance
+Annotations and labels are ordinary chart values. They cannot establish cloud trust or protect secrets.
+
+## Compatibility
 
 Requires Terraform >= 1.11 or OpenTofu >= 1.11, and Helm provider ~> 3.3.
-The CI matrix covers Terraform 1.11.4/1.16.6 and OpenTofu 1.11.14/1.13.1.
-Native tests mock Helm and create no cluster resources. They do not establish live chart compatibility.
-
-Run `terraform init -backend=false`, `terraform validate`, and `terraform test`.
-Read the [upgrade guide](docs/UPGRADING.md) for the breaking v1 migration.
-The [architecture guide](docs/ARCHITECTURE.md) explains resource ownership and the [schema report](docs/SCHEMA.md) lists the provider fields. Regenerate with
-`formr schema . -o docs/SCHEMA.md` and verify with `formr check . --report docs/SCHEMA.md`.
-Formr's default policy checks inventory and unresolved analysis, not runtime correctness.
+[Rebind the embedded v1 provider](docs/UPGRADING.md#from-v1-to-v2) before upgrading to avoid leaving releases without a provider.
+The [architecture guide](docs/ARCHITECTURE.md) explains resource ownership and the [schema report](docs/SCHEMA.md) lists the provider fields.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
@@ -214,8 +210,8 @@ Formr's default policy checks inventory and unresolved analysis, not runtime cor
 
 ## Contributing
 
-See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for local checks and contribution guidelines, and
-[UPGRADING.md](docs/UPGRADING.md) for compatibility and acceptance checks.
+Read the [upgrade guide](docs/UPGRADING.md) before changing versions.
+See the [contribution guide](docs/CONTRIBUTING.md#development-checks) for development checks and live acceptance.
 
 ## Authors
 
